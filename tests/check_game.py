@@ -101,6 +101,8 @@ def main() -> int:
         fail("O tratamento de evolução e experiência não foi encontrado.")
     if "pointerdown" not in script or "keydown" not in script:
         fail("Os controles de toque e teclado precisam estar presentes.")
+    if 'keys.has("arrowright")' not in script or 'keys.has("arrowup")' not in script:
+        fail("A arrancada deve respeitar a direção do teclado.")
 
     with tempfile.NamedTemporaryFile("w", suffix=".js", encoding="utf-8") as temporary:
         temporary.write(script)
