@@ -439,7 +439,7 @@
         state.player.x = clamp(state.player.x, 24, state.width - 24);
         state.player.y = clamp(state.player.y, 24, state.height - 24);
       }
-      if (!state.stars.length) createStars();
+      createStars();
     }
 
     function createStars() {
@@ -716,6 +716,7 @@
           refreshBuild();
           showToast("Módulo instalado // " + item.title, 1.8);
           audioTone(620, .16, "sine", .04);
+          if (state.xp >= state.xpNext) triggerLevelUp();
           updateHUD();
         });
         grid.appendChild(button);
@@ -724,15 +725,17 @@
       overlays.upgrade.classList.add("active");
     }
 
+    function triggerLevelUp() {
+      if (state.mode !== "playing" || state.xp < state.xpNext) return;
+      state.xp -= state.xpNext;
+      state.level++;
+      state.xpNext = Math.round(state.xpNext * 1.28 + 8);
+      chooseUpgrades();
+    }
+
     function collectXp(value) {
       state.xp += value;
-      while (state.xp >= state.xpNext) {
-        state.xp -= state.xpNext;
-        state.level++;
-        state.xpNext = Math.round(state.xpNext * 1.28 + 8);
-        chooseUpgrades();
-        break;
-      }
+      triggerLevelUp();
       updateHUD();
     }
 
