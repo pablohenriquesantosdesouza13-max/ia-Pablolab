@@ -229,10 +229,11 @@
       .brand-name { font-size: 12px; }
       .brand-sub { font-size: 8px; }
       .brand-mark { width: 38px; height: 38px; flex-basis: 38px; }
-      .intro { flex-direction: column; align-items: start; }
-      .record { position: absolute; right: 14px; top: 80px; }
+      .intro { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: start; gap: 10px; }
+      .intro h1 { font-size: 22px; }
+      .record { position: static; min-width: 76px; padding-top: 20px; text-align: right; }
       .record-label { font-size: 7px; }
-      .intro p { max-width: 75%; }
+      .intro p { max-width: 100%; }
       .arena { height: 62svh; min-height: 430px; }
       .upgrade-grid { grid-template-columns: 1fr; max-height: 52vh; overflow: auto; }
       .upgrade-card { display: flex; align-items: center; gap: 12px; min-height: 65px; padding: 10px; }
@@ -730,6 +731,7 @@
         });
         grid.appendChild(button);
       });
+      releaseStick();
       state.mode = "upgrade";
       overlays.upgrade.classList.add("active");
     }
